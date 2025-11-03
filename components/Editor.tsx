@@ -66,7 +66,10 @@ const Editor: React.FC<EditorProps> = ({ template, onBack }) => {
   };
 
   const renderTemplatePreview = () => {
-    const props = { data: formData };
+    // In a real app, you'd have a selected guest.
+    // For now, we'll use a sample guest ID for QR code generation.
+    const sampleGuestId = "guest-abc-123";
+    const props = { data: formData, guestId: sampleGuestId };
     switch (template.id) {
       case 'minimal-elegant-1':
         return <MinimalElegantTemplate {...props} />;

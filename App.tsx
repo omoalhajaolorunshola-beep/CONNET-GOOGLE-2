@@ -1,13 +1,17 @@
 import React, { useState } from 'react';
-import { Mail, Users, LayoutDashboard } from 'lucide-react';
+import { Mail, Users, LayoutDashboard, Table, Globe, QrCode, FileText } from 'lucide-react';
 import Header from './components/Header';
 import TemplateSelector from './components/TemplateSelector';
 import Editor from './components/Editor';
 import GuestList from './components/GuestList';
 import Dashboard from './components/Dashboard';
+import TableSeating from './components/TableSeating';
+import WeddingWebsite from './components/WeddingWebsite';
+import QRCheckIn from './components/QRCheckIn';
+import Reports from './components/Reports';
 import type { Template, Guest } from './types';
 
-type MainView = 'dashboard' | 'guests' | 'invitations';
+type MainView = 'dashboard' | 'guests' | 'invitations' | 'seating' | 'website' | 'check-in' | 'reports';
 type InvitationView = 'selector' | 'editor';
 
 const sampleGuests: Guest[] = [
@@ -18,7 +22,7 @@ const sampleGuests: Guest[] = [
     { id: '5', name: 'Jane Smith', family: 'Friend', phone: '+2348055667788', status: 'Declined', seat: '—' },
 ];
 
-function App() {
+const App: React.FC = () => {
   const [mainView, setMainView] = useState<MainView>('dashboard');
   const [invitationView, setInvitationView] = useState<InvitationView>('selector');
   const [selectedTemplate, setSelectedTemplate] = useState<Template | null>(null);
@@ -61,6 +65,14 @@ function App() {
         return <GuestList guests={guests} onSave={handleSaveGuest} onDelete={handleDeleteGuest} />;
       case 'dashboard':
         return <Dashboard guests={guests} />;
+      case 'seating':
+        return <TableSeating />;
+      case 'website':
+        return <WeddingWebsite />;
+      case 'check-in':
+        return <QRCheckIn />;
+      case 'reports':
+        return <Reports />;
       default:
         return null;
     }
@@ -87,6 +99,10 @@ function App() {
             <NavItem view="dashboard" label="Dashboard" icon={<LayoutDashboard size={20} />} />
             <NavItem view="guests" label="Guest List" icon={<Users size={20} />} />
             <NavItem view="invitations" label="Invitations" icon={<Mail size={20} />} />
+            <NavItem view="seating" label="Table Seating" icon={<Table size={20} />} />
+            <NavItem view="website" label="Wedding Website" icon={<Globe size={20} />} />
+            <NavItem view="check-in" label="QR Check-in" icon={<QrCode size={20} />} />
+            <NavItem view="reports" label="Reports & Export" icon={<FileText size={20} />} />
           </nav>
         </aside>
         <main className="flex-1 overflow-y-auto p-8">
